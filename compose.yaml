@@ -9,6 +9,8 @@ services:
       - "9000:5432"
     volumes:
       - payment-service-db-volume:/var/lib/postgresql/data
+    networks:
+      - payment-gateway-network
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d payment-service-db"]
       interval: 10s
@@ -26,6 +28,12 @@ services:
     depends_on:
       payment-service-db:
         condition: service_healthy
+    networks:
+      - payment-gateway-network
 
 volumes:
   payment-service-db-volume:
+
+networks:
+  payment-gateway-network:
+    driver: bridge
