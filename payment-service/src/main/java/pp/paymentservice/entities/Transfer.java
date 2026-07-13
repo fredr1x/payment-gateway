@@ -2,7 +2,7 @@ package pp.paymentservice.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
-import pp.paymentservice.enums.Currency;
+import pp.enums.Currency;
 import pp.paymentservice.enums.TransferStatus;
 
 import java.math.BigDecimal;

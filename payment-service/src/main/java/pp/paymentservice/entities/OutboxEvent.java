@@ -2,12 +2,10 @@ package pp.paymentservice.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.hibernate.annotations.JdbcType;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
 import java.time.Instant;
-import java.util.Map;
 import java.util.UUID;
 
 @Getter
@@ -33,15 +31,18 @@ public class OutboxEvent {
     @Column(name = "payload", columnDefinition = "jsonb", nullable = false)
     private String payload;
 
-    @Column(name = "published")
+    @Builder.Default
+    @Column(name = "published", nullable = false)
     private boolean published = false;
 
-    @Column(name = "retry_count")
-    private Integer retryCount;
+    @Builder.Default
+    @Column(name = "retry_count", nullable = false)
+    private int retryCount = 0;
+
+    @Column(name = "created_at")
+    private Instant createdAt;
 
     @Column(name = "published_at")
     private Instant publishedAt;
 
-    @Column(name = "created_at")
-    private Instant createdAt;
 }

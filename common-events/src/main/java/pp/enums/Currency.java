@@ -1,4 +1,4 @@
-package pp.paymentservice.enums;
+package pp.enums;
 
 public enum Currency {
     KZT,
