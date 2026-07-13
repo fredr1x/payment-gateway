@@ -1,0 +1,31 @@
+services:
+  payment-service-db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: payment-service-db
+    ports:
+      - "9000:5432"
+    volumes:
+      - payment-service-db-volume:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d payment-service-db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  payment-service:
+    build:
+      dockerfile: payment-service/Dockerfile
+    env_file:
+      - payment-service/.env
+    ports:
+      - "8080:8080"
+    depends_on:
+      payment-service-db:
+        condition: service_healthy
+
+volumes:
+  payment-service-db-volume:
