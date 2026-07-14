@@ -31,11 +31,11 @@ public class Transfer {
     @Column(name = "amount")
     private BigDecimal amount;
 
-    @Column(name = "status")
+    @Column(name = "status", length = 32)
     @Enumerated(EnumType.STRING)
     private TransferStatus status;
 
-    @Column(name = "currency")
+    @Column(name = "currency", length = 3)
     @Enumerated(EnumType.STRING)
     private Currency currency;
 
