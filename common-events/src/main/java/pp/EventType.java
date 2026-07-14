@@ -1,5 +1,8 @@
 package pp;
 
+import lombok.Getter;
+
+@Getter
 public enum EventType {
     TRANSFER_INITIATED("transfer.initiated"),
     FUNDS_RESERVED("funds.reserved"),
@@ -16,9 +19,5 @@ public enum EventType {
 
     EventType(String topicName) {
         this.topicName = topicName;
-    }
-
-    public String getTopicName() {
-        return topicName;
     }
 }
