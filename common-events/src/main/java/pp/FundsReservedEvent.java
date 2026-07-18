@@ -9,8 +9,6 @@ import java.util.UUID;
 @Builder
 public record FundsReservedEvent(
         UUID eventId,
-        UUID transferId,
-        BigDecimal amount,
-        Currency currency
+        UUID transferId
 )
 {}

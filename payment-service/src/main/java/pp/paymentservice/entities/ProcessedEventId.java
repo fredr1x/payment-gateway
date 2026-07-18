@@ -1,4 +1,4 @@
-package pp.accountservice.entities;
+package pp.paymentservice.entities;
 
 import jakarta.persistence.*;
 import lombok.*;

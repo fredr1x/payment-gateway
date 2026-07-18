@@ -5,6 +5,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import pp.accountservice.entities.OutboxEvent;
 import pp.accountservice.repository.OutboxEventRepository;
 
@@ -13,7 +15,8 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 @Slf4j
-@Component
+@Service
+@Transactional
 @RequiredArgsConstructor
 public class OutboxPublisherService {
 
