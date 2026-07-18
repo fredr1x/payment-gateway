@@ -3,8 +3,7 @@ package pp.paymentservice.utils;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.experimental.UtilityClass;
-import pp.EventType;
-import pp.TransferInitiatedEvent;
+import pp.*;
 import pp.paymentservice.dto.TransferRequest;
 import pp.paymentservice.entities.OutboxEvent;
 import pp.paymentservice.entities.Transfer;
@@ -40,10 +39,39 @@ public class TransferUtils {
                 .build();
     }
 
-    public OutboxEvent buildOutboxEvent(TransferInitiatedEvent event) throws JsonProcessingException {
+    public CreditRequestedEvent buildCreditRequestedEvent(UUID transferId) {
+        return CreditRequestedEvent.builder()
+                .eventId(UUID.randomUUID())
+                .transferId(transferId)
+                .build();
+    }
+
+    public TransferFailedEvent buildTransferFailedEvent(UUID transferId, String reason) {
+        return TransferFailedEvent.builder()
+                .eventId(UUID.randomUUID())
+                .transferId(transferId)
+                .reason(reason)
+                .build();
+    }
+
+    public static TransferCompletedEvent buildTransferCompletedEvent(UUID transferId) {
+        return TransferCompletedEvent.builder()
+                .eventId(UUID.randomUUID())
+                .transferId(transferId)
+                .build();
+    }
+
+    public FundsReleaseRequestedEvent buildFundsReleaseRequestedEvent(UUID transferId) {
+        return FundsReleaseRequestedEvent.builder()
+                .eventId(UUID.randomUUID())
+                .transferId(transferId)
+                .build();
+    }
+
+    public OutboxEvent buildOutboxEvent(Object event, String eventType) throws JsonProcessingException {
         return OutboxEvent.builder()
-                .eventId(event.eventId())
-                .eventType(EventType.TRANSFER_INITIATED.name())
+                .eventId(UUID.randomUUID())
+                .eventType(eventType)
                 .payload(objectMapper.writeValueAsString(event))
                 .createdAt(Instant.now())
                 .build();

@@ -8,6 +8,7 @@ import pp.accountservice.repository.HoldRepository;
 import pp.accountservice.utils.HoldUtils;
 
 import java.math.BigDecimal;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -17,9 +18,16 @@ public class HoldService {
 
     private final HoldRepository holdRepository;
 
+    public Optional<Hold> findOptionalEntityByTransferId(UUID transferId) {
+        return holdRepository.findByTransferId(transferId);
+    }
+
     @Transactional
-    public Hold createHold(UUID transferId, UUID accountId, BigDecimal amount) {
-        var hold = HoldUtils.buildHold(transferId, accountId, amount);
-        return holdRepository.save(hold);
+    public void createHold(UUID transferId, UUID fromAccountId, UUID toAccountId, BigDecimal amount) {
+        holdRepository.save(HoldUtils.buildHold(transferId, fromAccountId, toAccountId, amount));
+    }
+
+    public void save(Hold hold) {
+        holdRepository.save(hold);
     }
 }

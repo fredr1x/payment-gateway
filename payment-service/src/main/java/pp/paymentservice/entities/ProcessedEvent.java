@@ -5,7 +5,6 @@ import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.*;
-import pp.accountservice.entities.ProcessedEventId;
 
 import java.time.Instant;
 

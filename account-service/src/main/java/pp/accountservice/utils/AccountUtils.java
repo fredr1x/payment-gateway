@@ -3,9 +3,8 @@ package pp.accountservice.utils;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.experimental.UtilityClass;
-import pp.EventType;
-import pp.FundsReservationFailedEvent;
-import pp.FundsReservedEvent;
+import pp.*;
+import pp.accountservice.entities.Account;
 import pp.accountservice.entities.OutboxEvent;
 import pp.enums.Currency;
 
@@ -18,6 +17,15 @@ public class AccountUtils {
 
     private final ObjectMapper objectMapper = new ObjectMapper();
 
+    public Account buildAccount(UUID userId, Currency currency) {
+        return Account.builder()
+                .userId(userId)
+                .currency(currency)
+                .balance(BigDecimal.ZERO)
+                .createdAt(Instant.now())
+                .build();
+    }
+
     public FundsReservationFailedEvent buildFundsReservationFailedEvent(UUID transferId, String reason) {
         return FundsReservationFailedEvent.builder()
                 .eventId(UUID.randomUUID())
@@ -26,28 +34,32 @@ public class AccountUtils {
                 .build();
     }
 
-    public FundsReservedEvent buildFundsReservedEvent(UUID transferId, BigDecimal amount, Currency currency) {
+    public FundsReservedEvent buildFundsReservedEvent(UUID transferId) {
         return FundsReservedEvent.builder()
                 .eventId(UUID.randomUUID())
                 .transferId(transferId)
-                .amount(amount)
-                .currency(currency)
                 .build();
     }
 
-    public OutboxEvent buildOutboxEvent(FundsReservationFailedEvent event) throws JsonProcessingException {
-        return OutboxEvent.builder()
-                .eventId(event.eventId())
-                .eventType(EventType.FUNDS_RESERVATION_FAILED.name())
-                .payload(objectMapper.writeValueAsString(event))
-                .createdAt(Instant.now())
+    public CreditFailedEvent buildCreditFailedEvent(UUID transferId, String reason) {
+        return CreditFailedEvent.builder()
+                .eventId(UUID.randomUUID())
+                .transferId(transferId)
+                .reason(reason)
                 .build();
     }
 
-    public OutboxEvent buildOutboxEvent(FundsReservedEvent event) throws JsonProcessingException {
+    public FundsCreditedEvent buildFundsCreditedEvent(UUID transferId) {
+        return FundsCreditedEvent.builder()
+                .eventId(UUID.randomUUID())
+                .transferId(transferId)
+                .build();
+    }
+
+    public OutboxEvent buildOutboxEvent(Object event, String eventType) throws JsonProcessingException {
         return OutboxEvent.builder()
-                .eventId(event.eventId())
-                .eventType(EventType.FUNDS_RESERVED.name())
+                .eventId(UUID.randomUUID())
+                .eventType(eventType)
                 .payload(objectMapper.writeValueAsString(event))
                 .createdAt(Instant.now())
                 .build();

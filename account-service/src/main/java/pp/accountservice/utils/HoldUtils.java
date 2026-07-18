@@ -11,9 +11,10 @@ import java.util.UUID;
 @UtilityClass
 public class HoldUtils {
 
-    public Hold buildHold(UUID transferId, UUID accountId, BigDecimal amount) {
+    public Hold buildHold(UUID transferId, UUID fromAccountId, UUID toAccountId, BigDecimal amount) {
         return Hold.builder()
-                .accountId(accountId)
+                .fromAccountId(fromAccountId)
+                .toAccountId(toAccountId)
                 .transferId(transferId)
                 .amount(amount)
                 .status(HoldStatus.ACTIVE)
