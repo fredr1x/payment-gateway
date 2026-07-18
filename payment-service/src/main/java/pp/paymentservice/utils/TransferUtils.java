@@ -11,6 +11,7 @@ import pp.paymentservice.entities.Transfer;
 import pp.paymentservice.enums.TransferStatus;
 
 import java.time.Instant;
+import java.util.UUID;
 
 @UtilityClass
 public class TransferUtils {
@@ -30,7 +31,7 @@ public class TransferUtils {
 
     public TransferInitiatedEvent buildTransferInitiatedEvent(Transfer transfer) {
         return TransferInitiatedEvent.builder()
-                .eventId(transfer.getId())
+                .eventId(UUID.randomUUID())
                 .transferId(transfer.getId())
                 .fromAccountId(transfer.getFromAccountId())
                 .toAccountId(transfer.getToAccountId())
