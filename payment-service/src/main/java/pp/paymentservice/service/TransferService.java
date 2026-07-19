@@ -11,6 +11,7 @@ import pp.paymentservice.dto.TransferResponse;
 import pp.paymentservice.entities.Transfer;
 import pp.paymentservice.enums.TransferStatus;
 import pp.paymentservice.mapper.TransferMapper;
+import pp.paymentservice.observability.TransferMetrics;
 import pp.paymentservice.repository.OutboxEventRepository;
 import pp.paymentservice.repository.TransferRepository;
 import pp.paymentservice.utils.TransferUtils;
@@ -26,6 +27,7 @@ public class TransferService {
     private final OutboxEventRepository outboxEventRepository;
 
     private final TransferMapper transferMapper;
+    private final TransferMetrics transferMetrics;
 
     public Transfer findEntityById(UUID id) {
         return transferRepository
@@ -66,18 +68,25 @@ public class TransferService {
         }
 
         else if (transferStatus == TransferStatus.FAILED) {
+            String reason = "";
             if (eventType == EventType.FUNDS_RESERVATION_FAILED) {
-                saveTransferFailedEvent(transferId, PaymentConstants.FUNDS_RESERVATION_FAILED_MESSAGE);
+                reason = PaymentConstants.FUNDS_RESERVATION_FAILED_MESSAGE;
+                saveTransferFailedEvent(transferId, reason);
             }
 
             else if (eventType == EventType.CREDIT_FAILED) {
+                reason = PaymentConstants.CREDIT_FAILED_MESSAGE;
                 saveFundsReleaseRequestedEvent(transferId);
-                saveTransferFailedEvent(transferId, PaymentConstants.CREDIT_FAILED_MESSAGE);
+                saveTransferFailedEvent(transferId, reason);
+                transferMetrics.recordCompensationTriggered(reason);
             }
+            transferMetrics.recordFailed(reason);
         }
 
         else if (transferStatus == TransferStatus.COMPLETED) {
             saveTransferCompletedEvent(transferId);
+            transferMetrics.recordCompleted();
+            transferMetrics.recordDuration(transfer.getCreatedAt());
         }
     }
 

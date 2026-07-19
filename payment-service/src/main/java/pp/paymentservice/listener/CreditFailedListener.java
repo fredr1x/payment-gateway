@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import pp.CreditFailedEvent;
 import pp.EventType;
 import pp.paymentservice.enums.TransferStatus;
+import pp.paymentservice.observability.TransferMetrics;
 import pp.paymentservice.repository.ProcessedEventRepository;
 import pp.paymentservice.service.TransferService;
 import pp.paymentservice.utils.ListenerUtils;
@@ -24,6 +25,7 @@ public class CreditFailedListener {
     private final ObjectMapper objectMapper;
     private final TransferService transferService;
     private final ProcessedEventRepository processedEventRepository;
+    private final TransferMetrics transferMetrics;
 
     @Transactional
     @KafkaListener(topics = "credit.failed", groupId = "payment-service")
@@ -37,6 +39,7 @@ public class CreditFailedListener {
 
             if (processedEventRepository.existsById(processedEventId)) {
                 log.info("Skipping already handled credit.failed event: {}", processedEventId);
+                transferMetrics.recordDuplicateDetected(CONSUMER_NAME);
                 ack.acknowledge();
                 return;
             }

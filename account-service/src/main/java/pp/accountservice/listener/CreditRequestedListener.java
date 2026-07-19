@@ -8,6 +8,7 @@ import org.springframework.kafka.support.Acknowledgment;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import pp.CreditRequestedEvent;
+import pp.accountservice.observability.TransferMetrics;
 import pp.accountservice.repository.ProcessedEventRepository;
 import pp.accountservice.service.AccountService;
 import pp.accountservice.utils.ListenerUtils;
@@ -22,6 +23,7 @@ public class CreditRequestedListener {
     private final AccountService accountService;
     private final ObjectMapper objectMapper;
     private final ProcessedEventRepository processedEventRepository;
+    private final TransferMetrics transferMetrics;
 
     @Transactional
     @KafkaListener(topics = "credit.requested", groupId = "account-service")
@@ -35,6 +37,7 @@ public class CreditRequestedListener {
 
             if (processedEventRepository.existsById(processedEventId)) {
                 log.info("Skipping already handled credit.requested event: {}", processedEventId);
+                transferMetrics.recordDuplicateDetected(CONSUMER_NAME);
                 ack.acknowledge();
                 return;
             }
