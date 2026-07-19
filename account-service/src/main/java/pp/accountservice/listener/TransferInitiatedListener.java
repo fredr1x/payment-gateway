@@ -8,6 +8,7 @@ import org.springframework.kafka.support.Acknowledgment;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import pp.TransferInitiatedEvent;
+import pp.accountservice.observability.TransferMetrics;
 import pp.accountservice.repository.ProcessedEventRepository;
 import pp.accountservice.service.AccountService;
 import pp.accountservice.utils.ListenerUtils;
@@ -23,6 +24,7 @@ public class TransferInitiatedListener {
     private final AccountService accountService;
     private final ObjectMapper objectMapper;
     private final ProcessedEventRepository processedEventRepository;
+    private final TransferMetrics transferMetrics;
 
     @Transactional
     @KafkaListener(topics = "transfer.initiated", groupId = "account-service")
@@ -36,6 +38,7 @@ public class TransferInitiatedListener {
 
             if (processedEventRepository.existsById(processedEventId)) {
                 log.info("Skipping already handled transfer initiated event: {}", processedEventId);
+                transferMetrics.recordDuplicateDetected(CONSUMER_NAME);
                 ack.acknowledge();
                 return;
             }
