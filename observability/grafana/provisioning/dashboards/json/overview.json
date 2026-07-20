@@ -1,5 +1,5 @@
 {
-  "title": "Payment Gateway — Overview",
+  "title": "Payment Gateway - Overview",
   "uid": "payment-gateway-overview",
   "timezone": "browser",
   "schemaVersion": 39,
@@ -74,7 +74,7 @@
     },
     {
       "id": 4,
-      "title": "Transfer duration — p50/p95/p99 (Saga end-to-end)",
+      "title": "Transfer duration - p50/p95/p99 (Saga end-to-end)",
       "type": "timeseries",
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
       "targets": [
@@ -95,7 +95,7 @@
     },
     {
       "id": 5,
-      "title": "HTTP request latency — p95 by service",
+      "title": "HTTP request latency - p95 by service",
       "type": "timeseries",
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
       "targets": [
