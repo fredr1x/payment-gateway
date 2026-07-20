@@ -18,6 +18,11 @@ public class AccountController {
 
     private final AccountService accountService;
 
+    @GetMapping("/ids")
+    public ResponseEntity<List<UUID>> getAllAccountIds() {
+        return ResponseEntity.ok().body(accountService.findAllIds());
+    }
+
     @GetMapping("/{userId}/all")
     public ResponseEntity<List<AccountDto>> findAllByUserId(@PathVariable UUID userId) {
         return ResponseEntity.ok(accountService.findAllByUserId(userId));
