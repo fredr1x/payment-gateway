@@ -31,6 +31,13 @@ public class AccountService {
     private final OutboxEventRepository outboxEventRepository;
     private final AccountMapper accountMapper;
 
+
+    public List<UUID> findAllIds() {
+        return accountRepository.findAll().stream()
+                .map(Account::getId)
+                .toList();
+    }
+
     public Optional<Account> findEntityByIdOptional(UUID id) {
         return accountRepository.findById(id);
     }

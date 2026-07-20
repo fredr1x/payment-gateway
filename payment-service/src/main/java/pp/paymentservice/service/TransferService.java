@@ -16,6 +16,7 @@ import pp.paymentservice.repository.OutboxEventRepository;
 import pp.paymentservice.repository.TransferRepository;
 import pp.paymentservice.utils.TransferUtils;
 
+import java.time.Instant;
 import java.util.UUID;
 
 @Service
@@ -61,6 +62,7 @@ public class TransferService {
     public void updateStatus(UUID transferId, TransferStatus transferStatus, EventType eventType) {
         var transfer = findEntityById(transferId);
         transfer.setStatus(transferStatus);
+        transfer.setUpdatedAt(Instant.now());
         var saved = transferRepository.save(transfer);
 
         if (transferStatus == TransferStatus.RESERVED) {

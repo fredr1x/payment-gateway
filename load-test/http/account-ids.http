@@ -1,0 +1,6 @@
+
+###
+# curl http://localhost:8081/accounts/ids
+GET http://localhost:8081/accounts/ids
+
+###
